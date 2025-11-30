@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>MotorTrust - Panel de administración</title>
+  <link rel="stylesheet" href="/admin.css" />
+</head>
+<body>
+  <div class="admin-shell">
+    <!-- SIDEBAR VERTICAL -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="sidebar-logo">MT</div>
+        <div class="sidebar-title">
+          <span class="brand-main">Motor</span><span class="brand-alt">Trust</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button class="nav-item active" data-section="clientes">
+          <span class="nav-dot"></span>
+          Clientes
+        </button>
+        <button class="nav-item" data-section="talleres">
+          <span class="nav-dot"></span>
+          Talleres
+        </button>
+        <button class="nav-item" data-section="servicios">
+          <span class="nav-dot"></span>
+          Servicios
+        </button>
+        <button class="nav-item" data-section="vehiculos">
+          <span class="nav-dot"></span>
+          Vehículos
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-user">
+          <div class="avatar-circle" id="adminUserInitials">AD</div>
+          <div class="user-info">
+            <div id="adminUserName" class="user-name">Admin</div>
+            <div id="adminUserEmail" class="user-email">admin@motortrust.com</div>
+          </div>
+        </div>
+        <button id="adminLogoutBtn" class="sidebar-logout">
+          Cerrar sesión
+        </button>
+      </div>
+    </aside>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="main">
+      <header class="main-header">
+        <div>
+          <h1>Panel de administración</h1>
+          <p>Gestiona clientes, talleres, servicios y vehículos desde un solo lugar.</p>
+        </div>
+        <div id="adminMessage" class="message"></div>
+      </header>
+
+      <!-- ========== SECCIÓN CLIENTES ========== -->
+      <section id="section-clientes" class="section active">
+        <div class="section-header">
+          <div>
+            <h2>Clientes</h2>
+            <p>Usuarios finales que registran sus vehículos y solicitan servicios.</p>
+          </div>
+          <button class="btn-primary open-create" data-entity="clientes">
+            + Nuevo cliente
+          </button>
+        </div>
+
+        <div class="card-table">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Email</th>
+                <th>Activo</th>
+                <th>Creado</th>
+                <th class="col-actions">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-clientes"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ========== SECCIÓN TALLERES ========== -->
+      <section id="section-talleres" class="section">
+        <div class="section-header">
+          <div>
+            <h2>Talleres</h2>
+            <p>Talleres registrados que pueden recibir solicitudes y emitir cotizaciones.</p>
+          </div>
+          <button class="btn-primary open-create" data-entity="talleres">
+            + Nuevo taller
+          </button>
+        </div>
+
+        <div class="card-table">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Ciudad</th>
+                <th>Estado</th>
+                <th>Teléfono</th>
+                <th>Activo</th>
+                <th class="col-actions">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-talleres"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ========== SECCIÓN SERVICIOS ========== -->
+      <section id="section-servicios" class="section">
+        <div class="section-header">
+          <div>
+            <h2>Servicios</h2>
+            <p>Catálogo de servicios que los talleres pueden ofrecer (frenos, motor, eléctrico, etc.).</p>
+          </div>
+          <button class="btn-primary open-create" data-entity="servicios">
+            + Nuevo servicio
+          </button>
+        </div>
+
+        <div class="card-table">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Categoría</th>
+                <th>Activo</th>
+                <th>Creado</th>
+                <th class="col-actions">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-servicios"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ========== SECCIÓN VEHÍCULOS ========== -->
+      <section id="section-vehiculos" class="section">
+        <div class="section-header">
+          <div>
+            <h2>Vehículos</h2>
+            <p>Vehículos registrados por los clientes (para relacionarlos con solicitudes y órdenes).</p>
+          </div>
+          <button class="btn-primary open-create" data-entity="vehiculos">
+            + Nuevo vehículo
+          </button>
+        </div>
+
+        <div class="card-table">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Marca</th>
+                <th>Modelo</th>
+                <th>Año</th>
+                <th>Cliente</th>
+                <th>Placa</th>
+                <th class="col-actions">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-vehiculos"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ========== MODAL GENÉRICO PARA CREAR / EDITAR ========== -->
+  <div id="modalOverlay" class="modal-overlay hidden">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="modalTitle">Título modal</h2>
+        <button id="modalClose" class="icon-btn" type="button">&times;</button>
+      </div>
+      <form id="modalForm" class="modal-form">
+        <div id="modalFields" class="modal-fields">
+          <!-- Aquí se inyectan los inputs dinámicamente -->
+        </div>
+        <div class="modal-actions">
+          <button id="modalCancel" type="button" class="btn-secondary">Cancelar</button>
+          <button id="modalSubmit" type="submit" class="btn-primary">Guardar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/admin.js"></script>
+</body>
+</html>

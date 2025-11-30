@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>MotorTrust - Acceso</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <main class="container">
+    <!-- Branding arriba, al estilo WordPress -->
+    <header class="brand">
+      <div class="brand-logo"></div>
+      <h1 class="brand-title">
+        <span class="mark">Motor</span>Trust
+      </h1>
+      <p class="brand-subtitle">
+        Accede para gestionar tus vehículos y servicios con talleres de confianza.
+      </p>
+    </header>
+
+    <!-- Mensajes globales -->
+    <div id="message" class="message"></div>
+
+    <!-- ========== LOGIN ========== -->
+    <section id="loginSection" class="card">
+      <h2>Inicia sesión en tu cuenta</h2>
+      
+
+      <form id="loginForm" class="form">
+        <label class="field-label">
+          <span>Correo electrónico</span>
+          <div class="input-wrapper">
+            <input
+              type="email"
+              id="loginEmail"
+              required
+              placeholder="tucorreo@ejemplo.com"
+            />
+          </div>
+        </label>
+
+        <label class="field-label">
+          <span>Contraseña</span>
+          <div class="input-wrapper">
+            <input
+              type="password"
+              id="loginPassword"
+              required
+              placeholder="••••••••"
+            />
+          </div>
+        </label>
+
+        <div class="row">
+          <label class="checkbox">
+            <input type="checkbox" id="rememberMe" />
+            <span>Mantener sesión iniciada</span>
+          </label>
+          <!-- si después quieres un link de olvidar contraseña, aquí iría -->
+        </div>
+
+        <button type="submit">Iniciar sesión</button>
+      </form>
+    </section>
+
+    <!-- ========== REGISTRO ========== -->
+    <section id="registerSection" class="card hidden">
+      <h2>Crea tu cuenta en MotorTrust</h2>
+      <p class="card-intro">
+        Regístrate para guardar tus vehículos, recibir cotizaciones y agendar servicios con talleres certificados.
+      </p>
+
+      <form id="registerForm" class="form">
+        <label class="field-label">
+          <span>Nombre completo</span>
+          <div class="input-wrapper">
+            <input
+              type="text"
+              id="registerNombre"
+              required
+              placeholder="Tu nombre"
+            />
+          </div>
+        </label>
+
+        <label class="field-label">
+          <span>Correo electrónico</span>
+          <div class="input-wrapper">
+            <input
+              type="email"
+              id="registerEmail"
+              required
+              placeholder="tucorreo@ejemplo.com"
+            />
+          </div>
+        </label>
+
+        <label class="field-label">
+          <span>Contraseña</span>
+          <div class="input-wrapper">
+            <input
+              type="password"
+              id="registerPassword"
+              required
+              placeholder="Mínimo 8 caracteres"
+            />
+          </div>
+        </label>
+
+        <button type="submit">Crear cuenta</button>
+      </form>
+    </section>
+
+    <!-- ========== WELCOME (después de login) ========== -->
+    <section id="welcomeSection" class="card card-welcome hidden">
+      <h2 class="welcome-title">Bienvenido a MotorTrust</h2>
+      <p id="welcomeText" class="welcome-text"></p>
+      <p class="welcome-subtext">
+        Desde aquí podrás administrar tus vehículos, revisar tus solicitudes y mantener comunicación con los talleres.
+      </p>
+      <button id="logoutBtn" class="secondary">Cerrar sesión</button>
+    </section>
+
+    <!-- Links inferiores, tipo WordPress -->
+    <p class="bottom-links">
+      <!-- solo dejamos crear cuenta, sin “olvidé contraseña” como habías pedido -->
+      ¿Eres nuevo en MotorTrust?
+      <a href="#" id="goToRegister">Crear una cuenta</a>
+      <span>•</span>
+      <a href="#" id="goToLogin">Ya tengo cuenta</a>
+    </p>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
