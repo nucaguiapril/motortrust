@@ -367,7 +367,7 @@ Puedes implementar:
 
 ## 👤 Autor
 
-Cristian Iván Vázquez Gómez
+Abril Nucamendi Guizar
 Proyecto: **MotorTrust – Gestión de clientes (API base)**
 
 ```
